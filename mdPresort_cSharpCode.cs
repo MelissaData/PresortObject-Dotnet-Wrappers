@@ -323,6 +323,8 @@ namespace MelissaData {
 			public static extern IntPtr mdPresortGetServiceTypeID(IntPtr i);
 			[DllImport("mdPresort", EntryPoint = "mdPresortSetProducePallets", CallingConvention = CallingConvention.Cdecl)]
 			public static extern Int32 mdPresortSetProducePallets(IntPtr i, Int32 p1);
+			[DllImport("mdPresort", EntryPoint = "mdPresortSetPalletSequenceNumber", CallingConvention = CallingConvention.Cdecl)]
+			public static extern Int32 mdPresortSetPalletSequenceNumber(IntPtr i, IntPtr p1);
 			[DllImport("mdPresort", EntryPoint = "mdPresortSetIgnoreMinSCFPallet", CallingConvention = CallingConvention.Cdecl)]
 			public static extern void mdPresortSetIgnoreMinSCFPallet(IntPtr i, Int32 val);
 			[DllImport("mdPresort", EntryPoint = "mdPresortGetPalletsTotal", CallingConvention = CallingConvention.Cdecl)]
@@ -1355,6 +1357,11 @@ namespace MelissaData {
 
 		public bool SetProducePallets(bool p1) {
 			return (mdPresortUnmanaged.mdPresortSetProducePallets(i, (p1 ? 1 : 0)) != 0);
+		}
+
+		public bool SetPalletSequenceNumber(string p1) {
+			EncodedString u_p1 = new EncodedString(p1);
+			return (mdPresortUnmanaged.mdPresortSetPalletSequenceNumber(i, u_p1.GetPtr()) != 0);
 		}
 
 		public void SetIgnoreMinSCFPallet(bool val) {
